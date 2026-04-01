@@ -1,6 +1,15 @@
 # CRUD de Usuários — Node.js + Flutter
 
-Projeto fullstack com backend em Node.js e frontend em Flutter Web, comunicando-se via API REST para gerenciar usuários.
+Projeto fullstack com backend em Node.js e frontend em Flutter Web, comunicando-se via API REST para gerenciamento de usuários.
+
+---
+
+## Funcionalidades
+
+* Criar usuários
+* Listar usuários
+* Atualizar usuários
+* Deletar usuários
 
 ---
 
@@ -16,19 +25,19 @@ Projeto fullstack com backend em Node.js e frontend em Flutter Web, comunicando-
 
 ## Tecnologias
 
-| Camada    | Tecnologias                                              |
-|-----------|----------------------------------------------------------|
-| Backend   | Node.js, Express.js, PostgreSQL, Docker, Swagger/OpenAPI |
-| Frontend  | Flutter, Dart, pacote `http`, Material Design            |
+| Camada   | Tecnologias                                              |
+| -------- | -------------------------------------------------------- |
+| Backend  | Node.js, Express.js, PostgreSQL, Docker, Swagger/OpenAPI |
+| Frontend | Flutter, Dart, pacote `http`, Material Design            |
 
 ---
 
 ## Pré-requisitos
 
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/) v18+
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (em execução)
-- [Flutter SDK](https://docs.flutter.dev/get-started/install)
+* Git
+* Node.js (v18 ou superior)
+* Docker (em execução)
+* Flutter SDK
 
 ---
 
@@ -37,41 +46,58 @@ Projeto fullstack com backend em Node.js e frontend em Flutter Web, comunicando-
 ### 1. Clonar o repositório
 
 ```bash
-git clone <URL_DO_REPOSITORIO>
-cd <NOME_DA_PASTA>
+git clone https://github.com/behcamilo/crud_dev_movel.git
+cd dev_movel
 ```
+
+---
 
 ### 2. Subir o Backend
 
 ```bash
 cd backend_crud
 
-# Sobe o PostgreSQL e o pgAdmin via Docker
+# Subir banco de dados (PostgreSQL)
 docker compose up -d
 
-# Instala as dependências
+# Instalar dependências
 npm install
 
-# Inicia o servidor (reinicia automaticamente ao salvar)
+# Iniciar servidor
 node --watch server.js
 ```
 
-A API ficará disponível em `http://localhost:3000`.  
-Documentação interativa (Swagger): `http://localhost:3000/api-docs`
+A aplicação backend estará disponível em:
+http://localhost:3000
+
+A documentação da API (Swagger) também pode ser acessada em:
+http://localhost:3000/api-docs
+
+Nesta implementação, a interface do Swagger está configurada na rota principal da aplicação, podendo ser acessada diretamente em http://localhost:3000.
+
+---
 
 ### 3. Subir o Frontend
 
 ```bash
 cd frontend_crud
 
-# Instala as dependências
+# Instalar dependências
 flutter pub get
 
-# Roda no Chrome
+# Executar no navegador
 flutter run -d chrome
 ```
 
-> O frontend espera o backend rodando em `http://127.0.0.1:3000`. Use `127.0.0.1` em vez de `localhost` para evitar problemas de resolução no Flutter Web.
+---
+
+## Acesso à Aplicação
+
+Ao executar o Flutter Web, a aplicação abrirá automaticamente no navegador em um endereço como:
+
+[http://localhost:XXXXX](http://localhost:XXXXX)
+
+A porta pode variar a cada execução.
 
 ---
 
@@ -79,20 +105,18 @@ flutter run -d chrome
 
 ```
 lib/
-├── main.dart                   # Ponto de entrada, tema
-├── models/usuario_model.dart   # Mapeamento JSON <-> Dart
-├── services/api_service.dart   # Comunicação com a API
-└── screens/
-    ├── tela_principal.dart     # Menu de navegação
-    ├── tela_cadastro.dart      # Formulário de cadastro (POST)
-    └── tela_listagem.dart      # Listagem de usuários (GET)
+├── models/usuario_model.dart
+├── screens/
+│   ├── tela_principal.dart
+│   ├── tela_cadastro.dart
+│   ├── tela_listagem.dart
+│   └── tela_edicao.dart
+├── services/api_service.dart
+└── main.dart
 ```
 
 ---
 
-## Resolução de Problemas
+## Observação
 
-**`ClientException: Failed to fetch`**
-1. Verifique se o servidor Node.js está rodando (`node --watch server.js`).
-2. Confirme que `baseUrl` em `api_service.dart` usa `http://127.0.0.1:3000`.
-3. Certifique-se que `app.use(cors())` está configurado **antes** das rotas no `app.js`.
+Projeto desenvolvido para fins acadêmicos na disciplina de Desenvolvimento Móvel.
